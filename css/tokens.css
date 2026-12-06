@@ -1,0 +1,81 @@
+/* branx brand tokens
+   Light by default, dark follows the system and can be forced with data-theme="dark" or "light" on <html>.
+   Lilac is the one accent. Indigo carries the brand in the logo and the dark palette */
+:root {
+  /* Brand */
+  --branx-indigo: #1E1B4B;      /* logo letters on light, dark mode base */
+  --branx-lilac: #B9A3F5;       /* the X, the main action, highlighted states */
+  --branx-lilac-deep: #6E4FD8;  /* the X on light, accent as text or icon on light */
+  --branx-paper: #F4F3F9;       /* logo letters on dark */
+
+  /* Interface, light */
+  --bg: #F5F5F4;
+  --surface: #FFFFFF;
+  --surface-alt: #ECECEA;
+  --ink: #121130;
+  --muted: #5F5D72;
+  --faint: #9A98AA;
+  --line: rgb(18 17 48 / 0.14);  /* inputs only, never cards */
+  --accent: #B9A3F5;
+  --accent-pressed: #A88FEF;
+  --accent-ink: #6E4FD8;
+  --on-accent: #121130;
+  --btn: #121130;                /* everyday buttons */
+  --on-btn: #FFFFFF;
+  --success: #5B7F1A;            /* Matcha */
+  --warning: #9C6B0A;            /* Ochre */
+  --error: #C0265A;              /* Raspberry */
+  --shadow: 0 1px 2px rgb(17 17 17 / 0.04);
+  --float: 0 1px 2px rgb(17 17 17 / 0.04), 0 8px 24px rgb(17 17 17 / 0.08);
+
+  /* Type */
+  --font-display: "Bander", "Fraunces", Georgia, serif;
+  --font-body: "Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-num: "Nunito Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;  /* use with font-variant-numeric: tabular-nums */
+
+  /* Spacing, steps of 4, two distances do most of the work */
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-12: 48px; --space-16: 64px;
+  --gap-related: 8px;
+  --gap-apart: 32px;
+  --gutter: 20px;
+
+  /* Radius: buttons and nav links are pills, everything else nests outer to inner */
+  --radius-sheet: 20px;
+  --radius-card: 14px;
+  --radius-control: 999px;
+  --radius-field: 12px;
+  --radius-tile: 10px;
+  --radius-sm: 8px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.215, .61, .355, 1);
+  --ease-in: cubic-bezier(.55, .055, .675, .19);
+  --dur-fast: 90ms;
+  --dur: 200ms;
+  --dur-slow: 300ms;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D0C1F; --surface: #18163A; --surface-alt: #222052;
+    --ink: #F2F1F8; --muted: #ABA8C6; --faint: #737093;
+    --line: rgb(244 243 249 / 0.16);
+    --accent: #B3A0EE; --accent-pressed: #A28CE6; --accent-ink: #C4B4F7; --on-accent: #121130;
+    --btn: #F2F1F8; --on-btn: #121130;
+    --success: #9DBF5A; --warning: #E0AE4A; --error: #F07AA2;
+    --shadow: none; --float: 0 8px 24px rgb(0 0 0 / 0.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D0C1F; --surface: #18163A; --surface-alt: #222052;
+  --ink: #F2F1F8; --muted: #ABA8C6; --faint: #737093;
+  --line: rgb(244 243 249 / 0.16);
+  --accent: #B3A0EE; --accent-pressed: #A28CE6; --accent-ink: #C4B4F7; --on-accent: #121130;
+  --btn: #F2F1F8; --on-btn: #121130;
+  --success: #9DBF5A; --warning: #E0AE4A; --error: #F07AA2;
+  --shadow: none; --float: 0 8px 24px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
