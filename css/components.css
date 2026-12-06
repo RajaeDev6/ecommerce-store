@@ -112,7 +112,7 @@
   transition: box-shadow var(--dur);
 }
 .field:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
-.field input, .field select { flex: 1; min-width: 0; height: 48px; border: 0; background: none; outline: none; font-size: 16px; }
+.field input, .field select { flex: 1; min-width: 0; width: 100%; height: 48px; border: 0; background: none; outline: none; font-size: 16px; }
 .field .icon { font-size: 20px; color: var(--muted); }
 .field.invalid { box-shadow: inset 0 0 0 2px var(--error); }
 .form-row { display: grid; gap: 6px; }
@@ -120,7 +120,8 @@
 .form-row .err { font-size: 13px; color: var(--error); min-height: 0; }
 .form-row .err:empty { display: none; }
 .form-grid { display: grid; gap: 16px; }
-.form-grid.two { grid-template-columns: 1fr 1fr; }
+.form-grid > * { min-width: 0; }
+.form-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 select.plain {
   appearance: none; -webkit-appearance: none; height: 44px; padding: 0 40px 0 16px; border-radius: 999px; border: 0;
   background: var(--surface) no-repeat right 14px center / 16px; box-shadow: var(--shadow); font-size: 16px; font-weight: 600; cursor: pointer;
@@ -237,7 +238,7 @@ select.plain {
   animation: toast-in var(--dur-slow) var(--ease-out) both; pointer-events: auto;
 }
 .toast .icon { font-size: 18px; }
-.toast button { text-decoration: underline; text-underline-offset: 2px; font-weight: 800; margin-left: 4px; }
+.toast button { white-space: nowrap; flex: none; text-decoration: underline; text-underline-offset: 2px; font-weight: 800; margin-left: 4px; }
 .toast.out { animation: toast-out var(--dur) var(--ease-in) both; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
 @keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
