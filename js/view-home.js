@@ -3,14 +3,15 @@
 
   function home(app) {
     const P = DATA.products;
-    const hero = DATA.byId("loopback-hoodie");
+    const hero = DATA.byId("heavy-crewneck");
+    const I = DATA.IMG;
     const newIn = P.filter((p) => p.isNew);
     const best = P.filter((p) => p.best).slice(0, 4);
     const cats = [
-      { id: "tops", name: "Tops", type: "tee", hex: DATA.colors.Clay },
-      { id: "outerwear", name: "Outerwear", type: "coat", hex: DATA.colors.Ink },
-      { id: "shoes", name: "Shoes", type: "sneaker", hex: DATA.colors.Sage },
-      { id: "accessories", name: "Accessories", type: "beanie", hex: DATA.colors.Lilac },
+      { id: "tops", name: "Tops", img: I.teeHanger },
+      { id: "outerwear", name: "Outerwear", img: I.denimRaw },
+      { id: "bottoms", name: "Bottoms", img: I.jeansBlack },
+      { id: "accessories", name: "Accessories", img: I.capGrey },
     ];
 
     app.innerHTML = `
@@ -20,16 +21,16 @@
           <div class="hero-grid">
             <div class="hero-copy">
               <h1 class="display">Everyday clothes, cut well and made to last</h1>
-              <p>Heavy cottons, easy shapes and a small palette where everything goes with everything. New autumn pieces just landed.</p>
+              <p>Heavy cottons, honest denim and a black and white palette where everything goes with everything. New pieces just landed.</p>
               <div class="hero-actions">
                 <a class="btn accent lg" href="#/shop?sort=new">Shop new in ${icon("arrowR")}</a>
                 <a class="btn ghost lg" href="#/shop">Browse everything</a>
               </div>
             </div>
-            <a class="hero-media" href="#/product/${hero.id}?color=Lilac" aria-label="${esc(hero.name)} in Lilac, ${money(hero.price)}">
-              ${Art.svg(hero.type, DATA.colors.Lilac, "front")}
+            <a class="hero-media" href="#/product/${hero.id}?color=Black" aria-label="Shop the ${esc(hero.name)} in Black, ${money(hero.price)}">
+              ${Photo.img(I.heroMan2, { w: 900, sizes: "(min-width: 860px) 50vw, 100vw", alt: "Man in an all-black outfit against a white wall", eager: true })}
               <div class="hero-tag">
-                <div><strong>${esc(hero.name)}</strong><span>Lilac · ${money(hero.price)}</span></div>
+                <div><strong>${esc(hero.name)}</strong><span>Black · ${money(hero.price)}</span></div>
                 <span class="round">${icon("arrowR")}</span>
               </div>
             </a>
@@ -45,7 +46,7 @@
       <section class="section">
         <div class="wrap">
           <div class="section-head">
-            <div><h2>New in</h2><p class="muted">Fresh for the colder months</p></div>
+            <div><h2>New in</h2><p class="muted">Just landed, in small runs</p></div>
             <div class="rail-nav">
               <button class="round filled" data-rail="-1" aria-label="Scroll back">${icon("arrowL")}</button>
               <button class="round filled" data-rail="1" aria-label="Scroll forward">${icon("arrowR")}</button>
@@ -59,7 +60,7 @@
         <div class="wrap">
           <div class="section-head"><h2>Shop by category</h2><a class="link" href="#/shop">View all ${icon("arrowR")}</a></div>
           <div class="cats">
-            ${cats.map((c) => `<a class="cat" href="#/shop?cat=${c.id}">${Art.svg(c.type, c.hex)}<span class="cat-label">${c.name} ${icon("arrowR")}</span></a>`).join("")}
+            ${cats.map((c) => `<a class="cat" href="#/shop?cat=${c.id}">${Photo.img(c.img, { alt: "", sizes: "(min-width: 860px) 25vw, 50vw" })}<span class="cat-label">${c.name} ${icon("arrowR")}</span></a>`).join("")}
           </div>
         </div>
       </section>
@@ -68,15 +69,12 @@
         <div class="wrap">
           <div class="band">
             <div class="band-copy">
-              <h2 class="h1">The Loopback set</h2>
-              <p>A hoodie and shorts in the same heavy loopback cotton. Wear them together on slow weekends, or split them up all week.</p>
-              <a class="btn lg" href="#/shop?q=loopback">Shop the set ${icon("arrowR")}</a>
+              <h2 class="h1">Denim, done simply</h2>
+              <p>A trucker jacket, a straight jean and a pair of shorts. Sturdy cotton denim that softens and fades the more you wear it.</p>
+              <a class="btn lg" href="#/shop?q=denim">Shop denim ${icon("arrowR")}</a>
             </div>
             <div class="band-media">
-              ${Art.scene([
-                { type: "hoodie", hex: DATA.colors.Lilac, x: 90, y: 40, scale: 1.05 },
-                { type: "shorts", hex: DATA.colors.Lilac, x: 380, y: 150, scale: 1.0 },
-              ], { bg: "#2A2665", vb: "40 40 760 520" })}
+              ${Photo.img(I.jeansStack, { alt: "A stack of folded jeans in different washes", sizes: "(min-width: 860px) 50vw, 100vw", w: 900 })}
             </div>
           </div>
         </div>

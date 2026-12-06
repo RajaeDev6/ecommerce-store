@@ -39,7 +39,7 @@
       if (st.sizes.length && !p.sizes.some((s) => st.sizes.includes(s))) return false;
       if (st.colors.length && !p.colors.some((c) => st.colors.includes(c.name))) return false;
       if (words.length) {
-        const hay = `${p.name} ${p.cat} ${p.type} ${p.desc} ${p.details.join(" ")} ${p.colors.map((c) => c.name).join(" ")}`.toLowerCase();
+        const hay = `${p.name} ${p.cat} ${p.desc} ${p.details.join(" ")} ${p.colors.map((c) => c.name).join(" ")}`.toLowerCase();
         if (!words.every((w) => hay.includes(w))) return false;
       }
       return true;

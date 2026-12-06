@@ -1,6 +1,5 @@
 (function () {
   const { $, $$, esc, money, icon } = U;
-  const VIEWS = [["front", "Front"], ["back", "Back"], ["detail", "Close-up"]];
 
   function product(app, { parts, query }) {
     const p = DATA.byId(parts[1]);
@@ -14,7 +13,7 @@
     };
     const guide = DATA.guideFor(p);
     const cat = DATA.categories.find((c) => c.id === p.cat);
-    const related = DATA.products.filter((x) => x.id !== p.id && (x.cat === p.cat || x.type === p.type)).slice(0, 4);
+    const related = DATA.products.filter((x) => x.id !== p.id && x.cat === p.cat).slice(0, 4);
     if (related.length < 4) related.push(...DATA.products.filter((x) => x.id !== p.id && !related.includes(x) && x.best).slice(0, 4 - related.length));
 
     app.innerHTML = `
@@ -90,15 +89,19 @@
       </div>
     </div>`;
 
-    const hex = () => p.colors.find((c) => c.name === sel.color).hex;
+    const color = () => p.colors.find((c) => c.name === sel.color);
+    /* Every photo of the colour, plus a close-up crop of the first */
+    const shots = () => [...color().imgs.map((id) => ({ id })), { id: color().imgs[0], zoom: true }];
     const soldOut = () => p.soldOut[sel.color] || [];
     const low = () => p.low[sel.color] || [];
 
     function renderGallery() {
       const label = `${p.name} in ${sel.color}`;
-      $("#track").innerHTML = VIEWS.map(([v, n]) => `<div>${Art.svg(p.type, hex(), v, `${label}, ${n.toLowerCase()} view`)}</div>`).join("");
-      $(".gallery-thumbs").innerHTML = VIEWS.map(([v, n], i) => `<button role="tab" aria-selected="${i === sel.img}" class="${i === sel.img ? "on" : ""}" data-img="${i}" aria-label="${n} view">${Art.svg(p.type, hex(), v)}</button>`).join("");
-      $(".gallery-dots").innerHTML = VIEWS.map((_, i) => `<button class="${i === sel.img ? "on" : ""}" data-img="${i}" tabindex="-1"></button>`).join("");
+      const views = shots();
+      if (sel.img >= views.length) sel.img = 0;
+      $("#track").innerHTML = views.map((v, i) => `<div class="${v.zoom ? "zoom" : ""}">${Photo.img(v.id, { w: 900, sizes: "(min-width: 900px) 50vw, 100vw", alt: `${label}, ${v.zoom ? "close-up" : "photo " + (i + 1)}`, eager: i === 0 })}</div>`).join("");
+      $(".gallery-thumbs").innerHTML = views.map((v, i) => `<button role="tab" aria-selected="${i === sel.img}" class="${i === sel.img ? "on" : ""} ${v.zoom ? "zoom" : ""}" data-img="${i}" aria-label="${v.zoom ? "Close-up" : "Photo " + (i + 1)}">${Photo.img(v.id, { w: 160, sizes: "72px" })}</button>`).join("");
+      $(".gallery-dots").innerHTML = views.map((_, i) => `<button class="${i === sel.img ? "on" : ""}" data-img="${i}" tabindex="-1"></button>`).join("");
       const track = $("#track");
       track.scrollTo({ left: sel.img * track.clientWidth, behavior: "instant" });
     }

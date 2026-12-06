@@ -52,7 +52,7 @@
   UI.sumLines = (lines) => lines.map((l) => {
     const p = DATA.byId(l.id);
     const c = p.colors.find((x) => x.name === l.color) || p.colors[0];
-    return `<div class="sum-line"><div class="line-media">${Art.svg(p.type, c.hex)}<span class="qty-badge">${l.qty}</span></div><div><strong>${esc(p.name)}</strong><span class="muted">${esc(c.name)} · ${esc(l.size)}</span></div><span class="price">${money((l.price || p.price) * l.qty)}</span></div>`;
+    return `<div class="sum-line"><div class="line-media">${Photo.img(c.imgs[0], { w: 120, sizes: "56px" })}<span class="qty-badge">${l.qty}</span></div><div><strong>${esc(p.name)}</strong><span class="muted">${esc(c.name)} · ${esc(l.size)}</span></div><span class="price">${money((l.price || p.price) * l.qty)}</span></div>`;
   }).join("");
 
   function checkout(app) {

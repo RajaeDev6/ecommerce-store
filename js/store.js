@@ -1,5 +1,5 @@
 (function () {
-  const KEY = "rajstore:v1";
+  const KEY = "rajstore:v2";
   const listeners = new Set();
   let state = { cart: [], wish: [], promo: null, orders: [] };
 

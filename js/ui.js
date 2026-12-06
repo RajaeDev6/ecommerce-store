@@ -16,8 +16,8 @@
     return `
     <article class="card" style="animation-delay:${Math.min(i, 8) * 40}ms">
       <div class="card-media">
-        ${Art.svg(p.type, c.hex, "front", `${p.name} in ${c.name}`)}
-        <div class="alt">${Art.svg(p.type, (p.colors[1] || c).hex, "back")}</div>
+        ${Photo.img(c.imgs[0], { alt: `${p.name} in ${c.name}` })}
+        ${(c.imgs[1] || (p.colors[1] && p.colors[1].imgs[0])) ? `<div class="alt">${Photo.img(c.imgs[1] || p.colors[1].imgs[0])}</div>` : ""}
         ${flag}
         <button class="round card-fav ${wished ? "on" : ""}" data-wish="${p.id}" aria-pressed="${wished}" aria-label="${wished ? "Remove from" : "Save to"} wishlist">${icon("heart", wished ? "fill" : "regular")}</button>
         <div class="card-quick" role="group" aria-label="Quick add ${esc(p.name)} in ${c.name}">
@@ -90,7 +90,7 @@
     const c = p.colors.find((x) => x.name === l.color) || p.colors[0];
     return `
     <li class="line" data-line="${esc(l.key)}">
-      <a class="line-media" href="#/product/${p.id}?color=${encodeURIComponent(c.name)}" data-close tabindex="-1" aria-hidden="true">${Art.svg(p.type, c.hex)}</a>
+      <a class="line-media" href="#/product/${p.id}?color=${encodeURIComponent(c.name)}" data-close tabindex="-1" aria-hidden="true">${Photo.img(c.imgs[0], { w: 200, sizes: "84px" })}</a>
       <div class="line-info">
         <div class="line-top"><a href="#/product/${p.id}?color=${encodeURIComponent(c.name)}" data-close>${esc(p.name)}</a><span class="price">${money(p.price * l.qty)}</span></div>
         <span class="line-sub">${esc(c.name)} · ${l.size === "One size" ? "One size" : "Size " + esc(l.size)}</span>
@@ -132,7 +132,7 @@
   /* Search */
   function bindSearch() {
     const panel = $("#search"), input = $("#search-input"), out = $("#search-results");
-    const hints = ["Hoodie", "Tee", "Overshirt", "Sneaker", "Lilac", "Tote"];
+    const hints = ["Hoodie", "Tee", "Denim", "Cap", "Black", "Tote"];
     const render = () => {
       const q = input.value.trim().toLowerCase();
       if (!q) {
@@ -142,7 +142,7 @@
       }
       const words = q.split(/\s+/);
       const hits = DATA.products.filter((p) => {
-        const hay = `${p.name} ${p.cat} ${p.type} ${p.colors.map((c) => c.name).join(" ")}`.toLowerCase();
+        const hay = `${p.name} ${p.cat} ${p.colors.map((c) => c.name).join(" ")}`.toLowerCase();
         return words.every((w) => hay.includes(w));
       });
       out.innerHTML = hits.length
